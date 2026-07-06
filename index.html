@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História e Cultura de Palmeira PR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js"></script>
+</head>
+<body class="claro-mode fonte-normal">
+
+    <div class="bandeira-fundo"></div>
+    <div id="canvas-container"></div>
+
+    <div id="pagina-inicial" class="container-aba">
+        <header>
+            <div class="logo-slogan">
+                <h1>História e Cultura de Palmeira PR <span class="coqueiro-logo icone-interativo">🌴</span></h1>
+                <p>Conectando o passado ao futuro com o Coquito</p>
+            </div>
+            
+            <div class="menu-container">
+                <button class="menu-trigger" onclick="toggleMenu()">⚙️ Menu Principal</button>
+                <div id="dropdown-menu" class="dropdown-conteudo hidden">
+                    <button id="btn-fonte" onclick="alternarTamanhoFonte()">🔍 Aumentar Fonte</button>
+                    <hr>
+                    <p style="font-size:0.8rem; margin: 5px 0; font-weight:bold;">Visual:</p>
+                    <div class="modo-alternador">
+                        <span id="estrela-claro" class="estrela-btn ativa" onclick="mudarModo('claro')">⭐ Modo claro</span>
+                        <span id="estrela-escuro" class="estrela-btn" onclick="mudarModo('escuro')">★ Modo escuro</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout-grade">
+            <section class="chat-ia-container">
+                <div class="coquito-header">
+                    <div id="avatar-coquito-p5"></div>
+                    <div>
+                        <h3>Chat com o Coquito</h3>
+                        <p>Especialista em Palmeira</p>
+                    </div>
+                </div>
+                <div id="historico-chat" class="chat-mensagens">
+                    <div class="msg-ia"><strong>Coquito 🥥:</strong> Olá! Sou o Coquito. Pergunte-me sobre qualquer uma das minhas 30 especialidades listadas no guia abaixo!</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="input-chat" placeholder="Pergunte algo baseado no guia abaixo...">
+                    <button class="btn-enviar" onclick="enviarMensagem()">Enviar</button>
+                </div>
+
+                <div class="guia-coquito-perguntas">
+                    <button class="btn-guia-toggle" onclick="toggleGuiaCoquito()">📋 Guia de Assuntos do Coquito (#Coquito) ▾</button>
+                    <div id="lista-guia-coquito" class="guia-conteudo-lista">
+                        <p class="guia-instrucao">Clique em qualquer sugestão abaixo para preencher o chat automaticamente:</p>
+                        <div class="guia-grid-sugestoes">
+                            <span onclick="sugerirPergunta('Me fale sobre o Pão no Bafo')">1. Pão no Bafo 🍲</span>
+                            <span onclick="sugerirPergunta('Qual a história da Colônia Cecília?')">2. Colônia Cecília 🏴‍☠️</span>
+                            <span onclick="sugerirPergunta('Me conte sobre o Recanto dos Papagaios')">3. Recanto dos Papagaios 🦜</span>
+                            <span onclick="sugerirPergunta('Quem foram os Alemães do Volga?')">4. Alemães do Volga 🇩🇪</span>
+                            <span onclick="sugerirPergunta('Qual é a Lenda da Lagoa Sem Fundo?')">5. Lagoa Sem Fundo 🌊</span>
+                            <span onclick="sugerirPergunta('Quem é o Lobisomem do Rocio?')">6. Lobisomem do Rocio 🐺</span>
+                            <span onclick="sugerirPergunta('Como surgiu o nome Palmeira?')">7. Origem do Nome 🌴</span>
+                            <span onclick="sugerirPergunta('Onde ficam os Túneis Subterrâneos Escondidos?')">8. Túneis Secretos 🕳️</span>
+                            <span onclick="sugerirPergunta('Qual a história das Capelinhas de Vieiras?')">9. Capelinhas de Vieiras ⛪</span>
+                            <span onclick="sugerirPergunta('Me fale sobre o Museu Cel. Tibúrcio Cavalcanti')">10. Museu Histórico 🏛️</span>
+                            <span onclick="sugerirPergunta('Quando foi construída a Igreja Matriz?')">11. Igreja Matriz ⛪</span>
+                            <span onclick="sugerirPergunta('Qual a importância dos Casarões Antigos?')">12. Casarões Imperiais 🏠</span>
+                            <span onclick="sugerirPergunta('Como o tropeirismo influenciou Palmeira?')">13. Tropeirismo 🐴</span>
+                            <span onclick="sugerirPergunta('Me fale sobre a Colônia Witmarsum')">14. Colônia Witmarsum 🚜</span>
+                            <span onclick="sugerirPergunta('Quem foi o Coronel Tibúrcio Cavalcanti?')">15. Cel. Tibúrcio Cavalcanti 🎖️</span>
+                            <span onclick="sugerirPergunta('Quais são as principais festas religiosas?')">16. Festas Religiosas 🎉</span>
+                            <span onclick="sugerirPergunta('Como funciona a imigração italiana em Palmeira?')">17. Imigração Italiana 🇮🇹</span>
+                            <span onclick="sugerirPergunta('Quais etnias formaram a cidade?')">18. Pluralidade Étnica 🌍</span>
+                            <span onclick="sugerirPergunta('O que aconteceu em Palmeira em 1926?')">19. Chegada do Telégrafo (1926) 📟</span>
+                            <span onclick="sugerirPergunta('Como era a tecnologia agrícola em 1946?')">20. Maquinários Agrícolas (1946) 🚜</span>
+                            <span onclick="sugerirPergunta('Quando surgiu a primeira rádio local?')">21. Redes de Rádio (1956) 📻</span>
+                            <span onclick="sugerirPergunta('Quando a TV chegou em Palmeira?')">22. Chegada da Televisão (1966) 📺</span>
+                            <span onclick="sugerirPergunta('Como foi a automatização em 1976?')">23. Cooperativas e Indústria (1976) 🏭</span>
+                            <span onclick="sugerirPergunta('Quando chegaram os primeiros computadores?')">24. Era dos Computadores (1986) 🖥️</span>
+                            <span onclick="sugerirPergunta('Como era a internet discada em 1996?')">25. Internet e Celular (1996) 🌐</span>
+                            <span onclick="sugerirPergunta('Quando a banda larga entrou nas escolas?')">26. Banda Larga Escolar (2006) 💻</span>
+                            <span onclick="sugerirPergunta('O que mudou com o 4G em 2016?')">27. Conectividade 4G (2016) 📱</span>
+                            <span onclick="sugerirPergunta('Como Palmeira se prepara para ser uma Cidade Inteligente em 2026?')">28. Cidades Inteligentes (2026) 🚀</span>
+                            <span onclick="sugerirPergunta('Me fale sobre o artesanato local')">29. Artesanato Local 🎨</span>
+                            <span onclick="sugerirPergunta('Quais são os principais rios de Palmeira?')">30. Hidrografia e Rios 🌊</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="enciclopedia-section">
+                <h2 class="secao-titulo">📚 Enciclopédia de Palmeira</h2>
+                <div class="enciclopedia-grid">
+                    <div class="artigo artigo-azul" onclick="abrirPaginaInterna('História e Evolução Urbana', 'Localizada a apenas 80 quilômetros de Curitiba, no coração dos Campos Gerais, Palmeira (PR) se destaca como um dos destinos turísticos mais completos do estado. Conhecida como a “Cidade Clima do Brasil”, o município combina belas paisagens, diversidade cultural e uma rica herança histórica, marcada por tropeiros e imigrantes europeus. Fundada em 1869, Palmeira teve papel fundamental nas antigas rotas de tropeiros que cruzavam o Sul do Brasil. Hoje, preserva sua identidade em monumentos, fazendas históricas e museus, ao mesmo tempo em que oferece experiências autênticas para viajantes que buscam contato com a cultura local.')">
+                        <h3><span class="icone-interativo">⭐</span>História e Evolução Urbana ➔</h3>
+                    </div>
+                    <div class="artigo artigo-verde" onclick="abrirPaginaInterna('Cultura (Pratos típicos, Manifestações e Festividades)', 'Um dos símbolos de Palmeira é o Pão no Bafo, receita trazida pelos imigrantes russo-alemães, feita no vapor, com massa recheada de carne suína e repolho. O prato é considerado patrimônio imaterial da cidade e pode ser encontrado em restaurantes e festas locais. Outra tradição é a Gengibirra, bebida artesanal à base de gengibre, refrescante e típica das celebrações palmeirenses. A diversidade gastronomica se completa com queijos artesanais, cervejas produzidas na Colônia Witmarsum e delícias rurais que remetem às origens multiculturais do município. Palmeira também é conhecida por seus eventos culturais e agropecuários. A Expo Palmeira, realizada em abril, movimenta a região com rodeios, shows e feira de negócios. Festas típicas, como a do Carneiro no Buraco, além de celebrações das comunidades polonesa, italiana e alemã, reforçam o caráter multicultural da cidade.')">
+                        <h3><span class="icone-interativo">🌴</span>Cultura e Festividades ➔</h3>
+                    </div>
+                    <div class="artigo artigo-amarelo" onclick="abrirPaginaInterna('Um destino para todas as estações', 'Com clima ameno durante todo o ano, Palmeira é ideal para viagens em qualquer estação. Seja para saborear sua gastronomia, vivenciar tradições culturais ou se encantar com seus cenários naturais, a cidade se firma como um dos destinos mais completos e acolhedores do Paraná.')">
+                        <h3><span class="icone-interativo">✨</span>Um destino para todas as estações ➔</h3>
+                    </div>
+                    <div class="artigo artigo-branco" onclick="abrirPaginaInterna('Infraestrutura Histórica e Patrimônio Natural', 'Entre os principais atrativos está o Solar Jesuíno Marcondes, mansão do século XIX tombada pelo patrimônio estadual, que já recebeu até o imperador D. Pedro II. Outro ponto de destaque é o Museu Histórico de Palmeira, que guarda documentos, objetos e memórias da formação do município. O legado religioso pode ser visto nas Capelinhas de Vieiras, conjunto de 14 capelas de pedra inspiradas no santuário português de Braga, formando uma cruz no cenário rural. Palmeira também guarda a memória da Colônia Cecília, experiência anarquista fundada pelo italiano Giovanni Rossi em 1890, lembrada hoje em um memorial que resgata esse capítulo único da história brasileira. Natureza e turismo rural: Quem visita a cidade encontra opções para descanso e aventura. O Recanto dos Papagaios, com piscinas naturais, camping e a ponte histórica de pedra do século XIX, é um dos locais mais visitados. Já o Mirante Natural do Cercado, a mais de mil metros de altitude, oferece uma vista panorâmica e é ponto procurado para esportes como rapel e escalada. O turismo rural também tem espaço garantido: fazendas históricas abrem as portas para visitantes, com atividades como ordenha, passeios de charrete e degustações de pratos típicos. Colônia Witmarsum: um pedaço da Alemanha nos Campos Gerais Fundada por imigrantes menonitas em 1950, a Colônia Witmarsum é uma das joias de Palmeira. O lugar preserva a arquitetura germânica e encanta com suas pousadas, cafés coloniais, cervejarias artesanais e lojas de produtos locais. É um passeio imperdível para quem busca hospitalidade e boa mesa.')">
+                        <h3><span class="icone-interativo">🍁</span>Infraestrutura e Patrimônio ➔</h3>
+                    </div>
+                </div>
+
+                <h3 class="subsecao-titulo">🌟 Curiosidades e Lendas</h3>
+                <div class="cards-container">
+                    <div class="card card-amarelo" onclick="abrirIgrejaMatriz()"><span class="icone-interativo">🎨</span><h4>Igreja Matriz e Pinturas</h4></div>
+                    <div class="card card-amarelo" onclick="abrirOrigemNome()"><span class="icone-interativo">🌴</span><h4>Origem do Nome</h4></div>
+                    <div class="card card-branco" onclick="abrirRecantoPapagaios()"><span class="icone-interativo">🪨</span><h4>Ponte de Dom Pedro II</h4></div>
+                    <div class="card card-azul" onclick="abrirPaginaInterna('Segredos da Colônia Cecília', 'A icônica experiência de comunidade anarquista fundada em 1890...')"><span class="icone-interativo">🏴‍☠️</span><h4>Segredos de Cecília</h4></div>
+                    <div class="card card-verde" onclick="abrirPaginaInterna('Túneis Subterrâneos Escondidos', 'Histórias populares afirmam a existência de antigos túneis...')"><span class="icone-interativo">🕳️</span><h4>Túneis Subterrâneos</h4></div>
+                    <div class="card card-amarelo" onclick="abrirO_GaloDeOuro()"><span class="icone-interativo">🐓</span><h4>O Galo de Ouro</h4></div>
+                    <div class="card card-branco" onclick="abrirCapaoDoManhoso()"><span class="icone-interativo">👻</span><h4>Capão do Manhoso</h4></div>
+                    <div class="card card-azul" onclick="abrirMulaSemCabeca()"><span class="icone-interativo">✝️</span><h4>A Mula sem Cabeça</h4></div>
+                    <div class="card card-verde" onclick="abrirCorpoSeco()"><span class="icone-interativo">🪵</span><h4>O Corpo Seco</h4></div>
+                    <div class="card card-amarelo" onclick="abrirManoelDemetrio()"><span class="icone-interativo">🎖️</span><h4>Manoel Demétrio</h4></div>
+                    <div class="card card-branco" onclick="abrirSanatorioNatural()"><span class="icone-interativo">🏥</span><h4>Sanatório Natural</h4></div>
+                    <div class="card card-azul" onclick="abrirDoisDistritos()"><span class="icone-interativo">🗺️</span><h4>Dois Distritos</h4></div>
+                </div>
+            </section>
+
+            <section class="linha-tempo-section">
+                <h2 class="secao-titulo">⏳ Evolução Tecnológica (1926 - 2026)</h2>
+                <div class="linha-reta"></div>
+                <div class="anos-container">
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1926', '1926: Economia agropecuária manual; transporte por tropas de mulas e estradas de terra; comunicação por correio e telégrafo.')"><span class="ponto-marcador ponto-azul">•</span><span class="ano-label">1926</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1936', '1936: Chegada dos primeiros automóveis; ampliação da BR-277; início da energia elétrica em pontos centrais.')"><span class="ponto-marcador ponto-verde">•</span><span class="ano-label">1936</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1946', '1946: Expansão da rede elétrica urbana; instalação dos primeiros telefones fixos e rádios comunitários.')"><span class="ponto-marcador ponto-amarelo">•</span><span class="ano-label">1946</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1956', '1956: Mecanização inicial da lavoura; asfaltamento parcial da rodovia principal; primeira agência de correios com serviço rápido.')"><span class="ponto-marcador ponto-branco">•</span><span class="ano-label">1956</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1966', '1966: Chegada da TV aberta; ampliação da rede de água tratada; máquinas agrícolas começam a substituir trabalho manual.')"><span class="ponto-marcador ponto-azul">•</span><span class="ano-label">1966</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1976', '1976: Chegada da TV aberta; ampliação da rede de água tratada; máquinas agrícolas começam a substituir trabalho manual.')"><span class="ponto-marcador ponto-verde">•</span><span class="ano-label">1976</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1986', '1986: Primeiros computadores na administração pública; implantação de sistema de energia estável em toda a zona urbana.')"><span class="ponto-marcador ponto-amarelo">•</span><span class="ano-label">1986</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('1996', '1996: Início da conexão discada à internet; celular analógico chega à cidade; informatização de escolas e saúde.')"><span class="ponto-marcador ponto-branco">•</span><span class="ano-label">1996</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('2006', '2006: Banda larga e telefonia digital; serviços bancários eletrônicos; modernização do atendimento público.')"><span class="ponto-marcador ponto-azul">•</span><span class="ano-label">2006</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('2016', '2016: Governo digital e protocolo online; internet móvel 4G; monitoramento urbano por câmeras.')"><span class="ponto-marcador ponto-verde">•</span><span class="ano-label">2016</span></div>
+                    <div class="timeline-item" onclick="mostrarGuiaTempo('2026', '2026: Cidade inteligente: internet de alta velocidade, processos 100% digitais, sustentabilidade e inclusão tecnológica.')"><span class="ponto-marcador ponto-amarelo">•</span><span class="ano-label">2026</span></div>
+                </div>
+                <div id="guia-tempo" class="guia-tempo-box hidden">
+                    <h4 id="guia-ano-titulo">Ano</h4>
+                    <p id="guia-ano-texto">Detalhes...</p>
+                    <button class="btn-ocultar" onclick="fecharGuiaTempo()">Ocultar Guia</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="icones-flutuantes">
+        <button class="float-btn verde icone-interativo" title="Pontos Turísticos" onclick="abrirPaginaInterna('Pontos turísticos de Palmeira PR', 'Visite nosso painel interativo:<br><br><a href=\'https://canva.link/3scj0pshlw8fvx0\' target=\'_blank\'>Acessar Link do Canva</a>')">🌴</button>
+        <button class="float-btn azul icone-interativo" title="Antes e Depois" onclick="abrirPaginaInterna('Galeria com de antes e depois de Palmeira PR', 'Veja a transformação visual da cidade:<br><br><a href=\'https://canva.link/2poa6d7gkquhi9l\' target=\'_blank\'>Acessar Link do Canva</a>')">🍁</button>
+        <button class="float-btn rosa icone-interativo" title="Outros Projetos" onclick="abrirPaginaProjetos()">✨</button>
+    </div>
+
+    <div id="pagina-interna" class="container-aba hidden">
+        <div class="sub-voltar-container">
+            <button class="btn-voltar" onclick="voltarParaInicio()">⬅ Voltar ao Início</button>
+        </div>
+        <div class="conteudo-scrollavel">
+            <h2 id="interna-titulo">Título da Página</h2>
+            <hr>
+            <div id="interna-conteudo" class="texto-conteudo"></div>
+        </div>
+    </div>
+
+    <div id="pagina-projetos" class="container-aba hidden">
+        <div class="sub-voltar-container">
+            <button class="btn-voltar" onclick="voltarParaInicio()">⬅ Voltar ao Início</button>
+        </div>
+        <div class="conteudo-scrollavel">
+            <h2>📁 Central de Projetos Relacionados</h2>
+            <p>Abaixo estão os 10 links para os demais projetos integrados:</p>
+            <hr>
+            <div class="texto-conteudo">
+                <ol class="lista-projetos">
+                    <!-- LINK CORRIGIDO E ATUALIZADO AQUI -->
+                    <li><a href="https://editor.p5js.org/yasmim.brunosky/full/svBR8HqqQ" target="_blank">🔗 História e Cultura de Palmeira PR:</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 2</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 3</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 4</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 5</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 6</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 7</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 8</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 9</a></li>
+                    <li><a href="#" target="_blank">🔗 Link do Projeto 10</a></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
